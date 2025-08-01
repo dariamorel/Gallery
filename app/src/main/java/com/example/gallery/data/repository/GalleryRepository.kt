@@ -3,8 +3,8 @@ package com.example.gallery.data.repository
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
-import com.example.gallery.presentation.activity.IMG_TAG
-import com.example.gallery.presentation.activity.MyApp
+import com.example.gallery.MyApp
+import com.example.gallery.presentation.viewModel.GALLERY_TAG
 
 class GalleryRepository {
 
@@ -52,7 +52,7 @@ class GalleryRepository {
             }
             cursor.close()
         }
-        Log.d(IMG_TAG, "Count of photos: ${imgList.size}")
+        Log.d(GALLERY_TAG, "Count of photos: ${imgList.size}")
         return imgList
     }
 }

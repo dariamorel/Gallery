@@ -16,10 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import com.example.gallery.presentation.ui.StartScreen
+import com.example.gallery.presentation.viewModel.GALLERY_TAG
 import com.example.gallery.presentation.viewModel.PermissionViewModel
 import com.example.gallery.ui.theme.GalleryTheme
-
-const val IMG_TAG = "IMG"
 
 class MainActivity : ComponentActivity() {
     @RequiresApi(Build.VERSION_CODES.R)
@@ -29,6 +28,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             GalleryTheme {
                 val permissionViewModel = PermissionViewModel()
+                Log.d(GALLERY_TAG, "MainActivity started")
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     StartScreen(permissionViewModel, Modifier.padding(innerPadding))
@@ -44,12 +44,12 @@ class MainActivity : ComponentActivity() {
         deviceId: Int
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults, deviceId)
-        Log.d(IMG_TAG, "Permissions requested")
+        Log.d(GALLERY_TAG, "Permissions requested")
 
         when(requestCode) {
             101 ->
                 if(grantResults.isNotEmpty()) {
-                    Log.d(IMG_TAG, "Permissions got")
+                    Log.d(GALLERY_TAG, "Permissions got")
                     val storageAccepted = (grantResults[0] == PackageManager.PERMISSION_GRANTED)
 
                     // если доступ к файлам получен

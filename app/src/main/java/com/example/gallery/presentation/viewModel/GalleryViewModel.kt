@@ -6,15 +6,13 @@ import androidx.lifecycle.viewModelScope
 import com.example.gallery.data.repository.GalleryRepository
 import kotlinx.coroutines.launch
 
-const val GALLERY_TAG = "Gallery"
+const val GALLERY_TAG = "MyGallery"
 
 class GalleryViewModel(
     private val galleryRepository: GalleryRepository
 ): ViewModel() {
 
-    val
-
-    fun getMedia(): List<String> {
+    fun getMedia() {
         viewModelScope.launch {
             try {
                 galleryRepository.getImagePaths()
