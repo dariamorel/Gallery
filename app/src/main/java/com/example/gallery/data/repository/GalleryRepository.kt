@@ -1,58 +1,73 @@
 package com.example.gallery.data.repository
 
+import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
 import com.example.gallery.MyApp
+import com.example.gallery.presentation.components.MediaItem
 import com.example.gallery.presentation.viewModel.GALLERY_TAG
+
 
 class GalleryRepository {
 
-    private var imgList: List<String> = listOf()
+    private var imgList: List<MediaItem> = listOf()
 
     /**
      * Получаем список с путями к фотографиям.
      */
-    fun getImagePaths(): List<String> {
+    fun getImagePaths(): List<MediaItem> {
         if (imgList.isNotEmpty()) {
             return imgList
         }
 
         val ctx = MyApp.getAppContext()
-        val imgList: MutableList<String> = ArrayList()
+        val imgList = mutableListOf<MediaItem>()
+        val contentUri = MediaStore.Files.getContentUri("external")
         val isSDPresent = Environment.getExternalStorageState() == Environment.MEDIA_MOUNTED
 
         if (isSDPresent) {
             // какую информацию о фотографии хотим получать
-            val columns = arrayOf(MediaStore.Images.Media.DATA, MediaStore.Images.Media._ID)
+            val columns = arrayOf(
+                MediaStore.MediaColumns._ID,
+                MediaStore.MediaColumns.MIME_TYPE,
+                MediaStore.MediaColumns.DATE_ADDED
+            )
+
             // по какому параметру хотим сортировать фотографии
-            val orderBy = MediaStore.Images.Media._ID
+            val orderBy = "${MediaStore.MediaColumns.DATE_ADDED} DESC"
 
             // создаем курсор для перемещения по фотографиям
-            val cursor = ctx.contentResolver.query(
-                MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+            ctx.contentResolver.query(
+                contentUri,
                 columns,
                 null,
                 null,
                 orderBy
-            )
+            )?.use { cursor ->
+                val idColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
+                val mimeTypeColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.MIME_TYPE)
 
-            val n = cursor!!.count
-            for (i in 0 until n) {
-                if (imgList.size > 8) {
-                    break
+                while (cursor.moveToNext()) {
+                    val id = cursor.getLong(idColumn)
+                    val mimeType = cursor.getString(mimeTypeColumn)
+
+                    val uri = Uri.withAppendedPath(contentUri, id.toString())
+
+                    val type = when {
+                        mimeType == null -> null
+                        mimeType.startsWith("image") -> MediaItem.MediaType.PHOTO
+                        mimeType.startsWith("video") -> MediaItem.MediaType.VIDEO
+                        else -> null
+                    }
+
+                    if (type != null && uri != null) {
+                        imgList.add(MediaItem(id, type, uri.toString()))
+                    }
                 }
-
-                cursor.moveToPosition(i * 3)
-
-                // получаем номер стобца, в котором хранится путь к фотографии
-                val dataColumnIndex = cursor.getColumnIndex(MediaStore.Images.Media.DATA)
-                // получаем путь к фотографии
-                imgList.add(cursor.getString(dataColumnIndex))
             }
-            cursor.close()
         }
-        Log.d(GALLERY_TAG, "Count of photos: ${imgList.size}")
+
         return imgList
     }
 }

@@ -28,7 +28,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             GalleryTheme {
                 val permissionViewModel = PermissionViewModel()
-                Log.d(GALLERY_TAG, "MainActivity started")
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     StartScreen(permissionViewModel, Modifier.padding(innerPadding))

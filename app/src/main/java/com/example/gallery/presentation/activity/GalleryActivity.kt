@@ -23,7 +23,7 @@ class GalleryActivity : ComponentActivity() {
 
             GalleryTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MainScreen(Modifier.padding(innerPadding))
+                    MainScreen(galleryViewModel, Modifier.padding(innerPadding))
                 }
             }
         }

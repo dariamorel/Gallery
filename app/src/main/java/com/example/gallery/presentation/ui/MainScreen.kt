@@ -1,54 +1,37 @@
 package com.example.gallery.presentation.ui
 
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
+import com.example.gallery.presentation.components.GridItem
+import com.example.gallery.presentation.components.MediaItem
+import com.example.gallery.presentation.viewModel.GalleryViewModel
+
 
 @Composable
-fun MainScreen(modifier: Modifier = Modifier) {
-    Text(
-        "Main Screen!",
-        modifier = modifier
-    )
-//    val ctx = LocalContext.current.applicationContext
-//    // получаем список фотоографий
-//
-//    LazyVerticalGrid(
-//        columns = GridCells.Fixed(3),
-//        modifier = Modifier.padding(10.dp)
-//    ) {
-//        imgList.forEach { img ->
-//            item {
-//                Card(
-//                    onClick = {
-//                        val intent = Intent(ctx, CardActivity::class.java)
-//                        intent.putExtra("img", img)
-//                        ctx.startActivity(intent)
-//                    },
-//                    modifier = Modifier
-//                        .padding(3.dp)
-//                        .width(100.dp)
-//                        .height(100.dp),
-//                ) {
-//                    Column(
-//                        Modifier
-//                            .fillMaxSize()
-//                            .fillMaxHeight()
-//                            .fillMaxWidth(),
-//                        horizontalAlignment = Alignment.CenterHorizontally,
-//                        verticalArrangement = Arrangement.Center
-//                    ) {
-//                        val imgFile = File(img)
-//                        Image(
-//                            painter = rememberAsyncImagePainter(model = imgFile),
-//                            contentDescription = "photo",
-//                            modifier = Modifier
-//                                .fillMaxWidth()
-//                                .fillMaxHeight()
-//                        )
-//                    }
-//                }
-//            }
-//        }
-//    }
+fun MainScreen(
+    viewModel: GalleryViewModel,
+    modifier: Modifier = Modifier
+    ) {
+    val imgList by viewModel.imgList.collectAsState()
+
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(3),
+        modifier = modifier.padding(10.dp)
+    ) {
+        imgList.forEach {
+            item {
+                GridItem(mediaItem = it)
+            }
+        }
+    }
 }
