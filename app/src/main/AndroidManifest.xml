@@ -10,7 +10,7 @@
         tools:ignore="ScopedStorage"/>
 
     <application
-        android:name=".MyApp"
+        android:name=".presentation.activity.MyApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -20,7 +20,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Gallery">
         <activity
-            android:name=".MainActivity"
+            android:name=".presentation.activity.MainActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.Gallery">
@@ -32,7 +32,7 @@
         </activity>
 
         <activity
-            android:name=".GalleryActivity"
+            android:name=".presentation.activity.GalleryActivity"
             android:label="Gallery Activity"
             android:theme="@style/Theme.Gallery" />
 
