@@ -4,12 +4,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.video.videoFrameMillis
-import com.example.gallery.presentation.components.MediaItem
+import com.example.gallery.domein.MediaItem
 
 @Composable
 fun PhotoCard(photo: MediaItem, modifier: Modifier = Modifier) {

@@ -3,10 +3,8 @@ package com.example.gallery.data.repository
 import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
-import android.util.Log
 import com.example.gallery.MyApp
-import com.example.gallery.presentation.components.MediaItem
-import com.example.gallery.presentation.viewModel.GALLERY_TAG
+import com.example.gallery.domein.MediaItem
 
 
 class GalleryRepository {

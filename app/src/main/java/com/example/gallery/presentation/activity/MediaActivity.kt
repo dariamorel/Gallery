@@ -6,14 +6,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
-import androidx.compose.foundation.content.MediaType.Companion.Text
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import com.example.gallery.presentation.components.MediaItem
+import com.example.gallery.domein.MediaItem
 import com.example.gallery.presentation.ui.PhotoCard
 import com.example.gallery.presentation.ui.VideoCard
 import com.example.gallery.ui.theme.GalleryTheme

@@ -1,4 +1,4 @@
-package com.example.gallery.presentation.components
+package com.example.gallery.domein
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
