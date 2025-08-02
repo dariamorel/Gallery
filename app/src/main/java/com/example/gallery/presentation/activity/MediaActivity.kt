@@ -6,12 +6,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.content.MediaType.Companion.Text
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import com.example.gallery.presentation.components.MediaItem
 import com.example.gallery.presentation.ui.PhotoCard
+import com.example.gallery.presentation.ui.VideoCard
 import com.example.gallery.ui.theme.GalleryTheme
 
 class MediaActivity : ComponentActivity() {
@@ -28,10 +32,11 @@ class MediaActivity : ComponentActivity() {
                         intent.getParcelableExtra("media")
                     }
 
+                    val modifier = Modifier.padding(innerPadding)
                     when (media?.type) {
-                        MediaItem.MediaType.PHOTO -> PhotoCard(media, Modifier.padding(innerPadding))
-                        MediaItem.MediaType.VIDEO -> TODO()
-                        null -> TODO()
+                        MediaItem.MediaType.PHOTO -> PhotoCard(media, modifier)
+                        MediaItem.MediaType.VIDEO -> VideoCard(media, modifier)
+                        null -> Text("Can't open a media file", modifier = modifier, textAlign = TextAlign.Center)
                     }
                 }
             }

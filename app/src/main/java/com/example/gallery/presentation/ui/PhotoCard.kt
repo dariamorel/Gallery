@@ -20,7 +20,7 @@ fun PhotoCard(photo: MediaItem, modifier: Modifier = Modifier) {
     AsyncImage(
         model = photo.uri,
         contentDescription = "photo",
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         alignment = Alignment.Center
     )
 }
