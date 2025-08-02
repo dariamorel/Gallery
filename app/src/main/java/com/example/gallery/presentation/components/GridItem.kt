@@ -12,6 +12,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -50,7 +51,7 @@ fun GridItem(mediaItem: MediaItem, modifier: Modifier = Modifier, onClick: () ->
                 tint = Color.LightGray,
                 imageVector = Icons.Default.PlayArrow,
                 contentDescription = "Play",
-                modifier = Modifier.size(30.dp),
+                modifier = Modifier.size(40.dp).alpha(0.5f),
             )
         }
     }

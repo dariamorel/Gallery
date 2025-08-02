@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -22,6 +23,13 @@ fun StartScreen(
     modifier: Modifier = Modifier
 ) {
     val ctx = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        if (viewModel.checkPermission(ctx)) {
+            val intent = Intent(ctx, GalleryActivity::class.java)
+            ctx.startActivity(intent)
+        }
+    }
 
     Column(
         modifier = modifier.fillMaxSize(),

@@ -36,6 +36,11 @@
             android:label="Gallery Activity"
             android:theme="@style/Theme.Gallery" />
 
+        <activity
+            android:name=".presentation.activity.MediaActivity"
+            android:label="Media Activity"
+            android:theme="@style/Theme.Gallery" />
+
     </application>
 
 </manifest>
