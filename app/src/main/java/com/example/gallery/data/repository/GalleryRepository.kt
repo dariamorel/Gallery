@@ -10,14 +10,14 @@ import javax.inject.Inject
 
 class GalleryRepository @Inject constructor() {
 
-    private var imgList: List<MediaItem> = listOf()
+    private var allMedia: List<MediaItem> = listOf()
 
     /**
      * Получаем список с путями к фотографиям.
      */
     fun getImagePaths(): List<MediaItem> {
-        if (imgList.isNotEmpty()) {
-            return imgList
+        if (allMedia.isNotEmpty()) {
+            return allMedia
         }
 
         val ctx = MyApp.getAppContext()

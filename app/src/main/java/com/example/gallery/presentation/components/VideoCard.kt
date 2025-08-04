@@ -1,8 +1,10 @@
-package com.example.gallery.presentation.ui
+package com.example.gallery.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -14,9 +16,10 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import com.example.gallery.domein.MediaItem
 import androidx.media3.common.MediaItem.fromUri
+import com.example.gallery.presentation.viewModel.GALLERY_TAG
 
 @Composable
-fun VideoCard(video: MediaItem, modifier: Modifier = Modifier) {
+fun VideoCard(video: MediaItem, isActive: Boolean, modifier: Modifier = Modifier) {
     if (video.type != MediaItem.MediaType.VIDEO) {
         throw Exception("Not photo was provided")
     }
@@ -27,8 +30,16 @@ fun VideoCard(video: MediaItem, modifier: Modifier = Modifier) {
     val player = remember { ExoPlayer.Builder(ctx).build().apply {
         setMediaItem(fromUri(video.uri))
         prepare()
-        playWhenReady = true
+        playWhenReady = false
     } }
+
+    LaunchedEffect(isActive) {
+        if (isActive) {
+            player.play()
+        } else {
+            player.pause()
+        }
+    }
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->

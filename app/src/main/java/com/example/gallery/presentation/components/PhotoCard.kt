@@ -1,10 +1,13 @@
-package com.example.gallery.presentation.ui
+package com.example.gallery.presentation.components
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import coil3.compose.AsyncImage
+import coil3.request.CachePolicy
+import coil3.request.ImageRequest
 import com.example.gallery.domein.MediaItem
 
 @Composable
@@ -17,6 +20,6 @@ fun PhotoCard(photo: MediaItem, modifier: Modifier = Modifier) {
         model = photo.uri,
         contentDescription = "photo",
         modifier = modifier.fillMaxSize(),
-        alignment = Alignment.Center
+        alignment = Alignment.Center,
     )
 }

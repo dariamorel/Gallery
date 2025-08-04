@@ -19,18 +19,18 @@ fun MainScreen(
     modifier: Modifier = Modifier,
     viewModel: GalleryViewModel = hiltViewModel()
     ) {
-    val imgList by viewModel.imgList.collectAsState()
+    val allMedia by viewModel.allMedia.collectAsState()
     val ctx = LocalContext.current
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),
         modifier = modifier
     ) {
-        imgList.forEach {
+        allMedia.forEachIndexed { index, media ->
             item {
-                GridItem(mediaItem = it) {
+                GridItem(mediaItem = media) {
                     val intent = Intent(ctx, MediaActivity::class.java)
-                    intent.putExtra("media", it)
+                    intent.putExtra("mediaIdx", index)
                     ctx.startActivity(intent)
                 }
             }

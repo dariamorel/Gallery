@@ -18,8 +18,8 @@ const val GALLERY_TAG = "MyGallery"
 class GalleryViewModel @Inject constructor(
     private val galleryRepository: GalleryRepository
 ): ViewModel() {
-    private val _imgList = MutableStateFlow<List<MediaItem>>(listOf())
-    val imgList = _imgList.asStateFlow()
+    private val _allMedia = MutableStateFlow<List<MediaItem>>(listOf())
+    val allMedia = _allMedia.asStateFlow()
 
     init {
         getMedia()
@@ -28,7 +28,7 @@ class GalleryViewModel @Inject constructor(
     private fun getMedia() {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                _imgList.value = galleryRepository.getImagePaths()
+                _allMedia.value = galleryRepository.getImagePaths()
             } catch (e: Exception) {
                 Log.e(GALLERY_TAG, "Error during getting media: ${e.message}")
             }
