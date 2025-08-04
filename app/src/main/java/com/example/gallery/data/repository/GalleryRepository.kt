@@ -5,9 +5,10 @@ import android.os.Environment
 import android.provider.MediaStore
 import com.example.gallery.MyApp
 import com.example.gallery.domein.MediaItem
+import javax.inject.Inject
 
 
-class GalleryRepository {
+class GalleryRepository @Inject constructor() {
 
     private var imgList: List<MediaItem> = listOf()
 

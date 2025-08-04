@@ -5,14 +5,17 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.gallery.data.repository.GalleryRepository
 import com.example.gallery.domein.MediaItem
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 const val GALLERY_TAG = "MyGallery"
 
-class GalleryViewModel(
+@HiltViewModel
+class GalleryViewModel @Inject constructor(
     private val galleryRepository: GalleryRepository
 ): ViewModel() {
     private val _imgList = MutableStateFlow<List<MediaItem>>(listOf())

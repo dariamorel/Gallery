@@ -13,14 +13,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.gallery.presentation.activity.GalleryActivity
 import com.example.gallery.presentation.viewModel.PermissionViewModel
 
 @RequiresApi(Build.VERSION_CODES.R)
 @Composable
 fun StartScreen(
-    viewModel: PermissionViewModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: PermissionViewModel = hiltViewModel()
 ) {
     val ctx = LocalContext.current
 

@@ -8,6 +8,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.gallery.presentation.activity.MediaActivity
 import com.example.gallery.presentation.components.GridItem
 import com.example.gallery.presentation.viewModel.GalleryViewModel
@@ -15,8 +16,8 @@ import com.example.gallery.presentation.viewModel.GalleryViewModel
 
 @Composable
 fun MainScreen(
-    viewModel: GalleryViewModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: GalleryViewModel = hiltViewModel()
     ) {
     val imgList by viewModel.imgList.collectAsState()
     val ctx = LocalContext.current

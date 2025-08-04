@@ -21,7 +21,9 @@ import com.example.gallery.presentation.ui.StartScreen
 import com.example.gallery.presentation.viewModel.GALLERY_TAG
 import com.example.gallery.presentation.viewModel.PermissionViewModel
 import com.example.gallery.ui.theme.GalleryTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     @RequiresApi(Build.VERSION_CODES.R)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,10 +31,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             GalleryTheme {
-                val permissionViewModel = PermissionViewModel()
-
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    StartScreen(permissionViewModel, Modifier.padding(innerPadding))
+                    StartScreen(Modifier.padding(innerPadding))
                 }
             }
         }

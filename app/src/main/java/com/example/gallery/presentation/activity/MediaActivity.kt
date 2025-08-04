@@ -16,7 +16,9 @@ import com.example.gallery.domein.MediaItem
 import com.example.gallery.presentation.ui.PhotoCard
 import com.example.gallery.presentation.ui.VideoCard
 import com.example.gallery.ui.theme.GalleryTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MediaActivity : ComponentActivity() {
     @RequiresApi(Build.VERSION_CODES.R)
     override fun onCreate(savedInstanceState: Bundle?) {

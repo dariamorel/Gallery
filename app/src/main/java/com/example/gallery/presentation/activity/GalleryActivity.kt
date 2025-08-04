@@ -24,17 +24,16 @@ import com.example.gallery.presentation.ui.CollectionsScreen
 import com.example.gallery.presentation.viewModel.GalleryViewModel
 import com.example.gallery.presentation.ui.MainScreen
 import com.example.gallery.ui.theme.GalleryTheme
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class GalleryActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val galleryRepository = GalleryRepository()
-            val galleryViewModel = GalleryViewModel(galleryRepository)
-
             val pagerState = rememberPagerState(initialPage = 0, pageCount = { 2 })
             val coroutineScope = rememberCoroutineScope()
 
@@ -48,7 +47,7 @@ class GalleryActivity : ComponentActivity() {
                         modifier = Modifier.padding(innerPadding)
                     ) { page ->
                         when (page) {
-                            0 -> MainScreen(galleryViewModel)
+                            0 -> MainScreen()
                             1 -> CollectionsScreen()
                         }
                     }
